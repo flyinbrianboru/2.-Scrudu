@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="ga">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>An Tuiseal Ginideach – The Genitive Case Quiz v2</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600;700&display=swap');
+:root{
+  --bg:#eae6dc;--card:#faf8f2;--text:#1e1a12;--muted:#6e604d;
+  --accent:#9e4a1c;--accent2:#c6621f;--accent-bg:#fdf0e0;
+  --green:#1a6633;--green-bg:#d8f5e0;--green-bd:#7ee0a0;
+  --red:#8e1b1b;--red-bg:#fde2e2;--red-bd:#f5a0a0;
+  --blue:#1a3d80;--blue-bg:#dce8fa;--blue-bd:#8db4f0;
+  --bdr:#cfc3ad;--bdr2:#e0d8c8;--shadow:0 2px 8px rgba(30,26,18,.07);
+  --r:8px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);line-height:1.65;min-height:100vh}
+.hdr{background:linear-gradient(135deg,#2d1408,#5c2a0e,#7a3812);color:#fdf0e0;padding:2rem 1.5rem 1.1rem;text-align:center;border-bottom:3px solid var(--accent2)}
+.hdr h1{font-family:'Crimson Pro',serif;font-size:1.8rem;font-weight:700;letter-spacing:.02em}
+.hdr .sub{font-size:.95rem;font-weight:300;opacity:.8;margin-top:.15rem}
+.tabs{display:flex;background:#1e1208;border-bottom:2px solid var(--accent);position:sticky;top:0;z-index:100}
+.tabs button{flex:1;padding:.8rem .4rem;border:none;background:0;color:#c89a6a;font-family:'DM Sans',sans-serif;font-size:.88rem;font-weight:600;cursor:pointer;border-bottom:3px solid transparent;transition:all .2s;letter-spacing:.03em}
+.tabs button:hover{background:rgba(198,98,31,.1)}
+.tabs button.on{color:#fdf0e0;background:rgba(198,98,31,.15);border-bottom-color:var(--accent2)}
+.tp{display:none;padding:1.5rem;max-width:920px;margin:0 auto}
+.tp.on{display:block}
+
+/* Score */
+.sbar{display:flex;justify-content:space-between;align-items:center;background:var(--card);border:1px solid var(--bdr);border-radius:var(--r);padding:.7rem 1.1rem;margin-bottom:1.5rem;box-shadow:var(--shadow);flex-wrap:wrap;gap:.5rem}
+.sbar .st{font-weight:700;font-size:1.05rem;color:var(--accent)}
+.sbar .pw{flex:1;min-width:100px;max-width:280px;height:7px;background:var(--bdr2);border-radius:4px;overflow:hidden;margin:0 1rem}
+.sbar .pf{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:4px;transition:width .4s;width:0%}
+.sbar .at{font-size:.83rem;color:var(--muted)}
+
+/* Sections */
+.stitle{font-family:'Crimson Pro',serif;font-size:1.2rem;font-weight:700;color:var(--accent);margin:2rem 0 .25rem;padding-bottom:.35rem;border-bottom:2px solid var(--bdr2)}
+.ssub{font-size:.85rem;color:var(--muted);margin-bottom:1rem;font-style:italic}
+
+/* Question cards */
+.qc{background:var(--card);border:1px solid var(--bdr);border-radius:var(--r);padding:1.1rem 1.2rem;margin-bottom:.85rem;box-shadow:var(--shadow);transition:border-color .3s}
+.qc.ok{border-color:var(--green-bd);background:var(--green-bg)}
+.qc.no{border-color:var(--red-bd);background:var(--red-bg)}
+.qn{font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.25rem}
+.qp{font-family:'Crimson Pro',serif;font-size:1.08rem;font-weight:600;line-height:1.5;margin-bottom:.12rem}
+.qp .bl{border-bottom:2px solid var(--accent);padding:0 .25rem;min-width:50px;display:inline-block}
+.qe{font-size:.83rem;color:var(--muted);font-style:italic;margin-bottom:.5rem}
+.qt{font-size:.8rem;color:var(--blue);background:var(--blue-bg);border:1px solid var(--blue-bd);border-radius:6px;padding:.45rem .7rem;margin-bottom:.6rem;line-height:1.5}
+.qt::before{content:'💡 '}
+.qr{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.qi{flex:1;min-width:160px;padding:.5rem .7rem;border:2px solid var(--bdr);border-radius:6px;font-family:'Crimson Pro',serif;font-size:1rem;background:#fff;color:var(--text);transition:border-color .2s}
+.qi:focus{outline:0;border-color:var(--accent)}
+.qi:disabled{background:#eee8dc}
+.qb{padding:.5rem 1.1rem;border:none;border-radius:6px;font-family:'DM Sans',sans-serif;font-size:.88rem;font-weight:600;cursor:pointer;background:var(--accent);color:#fff;transition:background .2s}
+.qb:hover{background:#7a3812}
+.qb:disabled{opacity:.4;cursor:default}
+
+/* RW buttons */
+.rw{display:flex;gap:.5rem;margin-bottom:.4rem}
+.rb{padding:.45rem 1.4rem;border:2px solid var(--bdr);border-radius:6px;background:#fff;font-family:'DM Sans',sans-serif;font-weight:600;font-size:.92rem;cursor:pointer;transition:all .2s}
+.rb:hover{border-color:var(--accent)}
+.rb.sy{background:var(--green-bg);border-color:var(--green);color:var(--green)}
+.rb.sn{background:var(--red-bg);border-color:var(--red);color:var(--red)}
+.rb:disabled{opacity:.5;cursor:default}
+
+/* Feedback */
+.qf{margin-top:.5rem;padding:.5rem .7rem;border-radius:6px;font-size:.88rem;line-height:1.55;display:none}
+.qf.sh{display:block}
+.qf.gf{background:var(--green-bg);border:1px solid var(--green-bd);color:var(--green)}
+.qf.bf{background:var(--red-bg);border:1px solid var(--red-bd);color:var(--red)}
+
+.rw2{text-align:center;margin:2rem 0}
+.rbtn{padding:.65rem 2rem;background:var(--accent);color:#fff;border:none;border-radius:var(--r);font-family:'DM Sans',sans-serif;font-size:.95rem;font-weight:600;cursor:pointer}
+.rbtn:hover{background:#7a3812}
+
+/* Notes */
+.ns{background:var(--card);border:1px solid var(--bdr);border-radius:var(--r);padding:1.2rem 1.3rem;margin-bottom:1.1rem;box-shadow:var(--shadow)}
+.ns h3{font-family:'Crimson Pro',serif;font-size:1.12rem;font-weight:700;color:var(--accent);margin-bottom:.5rem;padding-bottom:.3rem;border-bottom:1px solid var(--bdr2)}
+.ns h4{font-weight:700;font-size:.93rem;color:#4e3c22;margin:.7rem 0 .25rem}
+.ns p,.ns li{font-size:.9rem;line-height:1.65;margin-bottom:.35rem}
+.ns ul{padding-left:1.1rem;margin-bottom:.5rem}
+.ns li{margin-bottom:.2rem}
+.eb{background:var(--accent-bg);border-left:3px solid var(--accent);padding:.45rem .7rem;margin:.45rem 0;border-radius:0 6px 6px 0;font-family:'Crimson Pro',serif;font-size:.9rem}
+.rl{background:var(--blue-bg);border:1px solid var(--blue-bd);border-radius:6px;padding:.5rem .7rem;margin:.45rem 0;font-size:.88rem}
+.wn{background:#fef9ee;border:1px solid #e8a820;border-left:3px solid #e8a820;border-radius:0 6px 6px 0;padding:.5rem .7rem;margin:.45rem 0;font-size:.88rem}
+.wn::before{content:'⚠️ '}
+table.gt{width:100%;border-collapse:collapse;margin:.5rem 0;font-size:.86rem}
+table.gt th,table.gt td{border:1px solid var(--bdr);padding:.4rem .55rem;text-align:left}
+table.gt th{background:var(--accent-bg);font-weight:700;color:#4e3c22}
+table.gt tr:nth-child(even) td{background:#faf8f2}
+
+/* Summary */
+.sc{background:var(--card);border:2px solid var(--accent);border-radius:var(--r);padding:1.5rem;text-align:center;margin:2rem 0;box-shadow:0 4px 16px rgba(30,26,18,.12)}
+.sc .bs{font-family:'Crimson Pro',serif;font-size:2.4rem;font-weight:700;color:var(--accent)}
+.sc .gr{font-size:1.15rem;font-weight:600;margin:.3rem 0}
+
+@media(max-width:600px){
+  .hdr h1{font-size:1.3rem}.tabs button{font-size:.76rem;padding:.65rem .25rem}
+  .tp{padding:.9rem}.qc{padding:.9rem}.qr{flex-direction:column}.qi{min-width:100%}
+}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <h1>An Tuiseal Ginideach</h1>
+  <div class="sub">The Genitive Case — Gaeilge Uladh — Leagan 2</div>
+</div>
+
+<div class="tabs">
+  <button class="on" onclick="sw('quiz')">Scrúdú</button>
+  <button onclick="sw('notes')">Nótaí Gramadaí</button>
+  <button onclick="sw('results')">Torthaí</button>
+</div>
+
+<div id="tab-quiz" class="tp on"></div>
+<div id="tab-notes" class="tp"></div>
+<div id="tab-results" class="tp">
+  <div class="sc" id="sumCard">
+    <div class="bs" id="fScore">— / —</div>
+    <div class="gr" id="grTxt">Complete the quiz to see your results.</div>
+  </div>
+  <div class="stitle">Mionsonraí / Breakdown</div>
+  <div id="bkList"></div>
+  <div class="rw2"><button class="rbtn" onclick="reset()">Tosaigh Arís / Reset</button></div>
+</div>
+
+<script>
+// ===== QUESTION DATA =====
+const Q = [
+// ---- A: Gen Sg — Noun+Noun (no article) ----
+{s:"A",st:"An Ginideach Uatha — Ainmfhocal + Ainmfhocal (gan alt)",ss:"Genitive Singular — Noun qualifying Noun (no article)",
+q:"Rinne an fiaclóir scrúdú <b>___</b>. (béal)",en:"The dentist carried out a mouth examination.",
+tip:"1st decl masc. Noun+noun — what kind of scrúdú? Slenderise the final consonant.",
+ans:["béil"],
+ok:"Ceart! 1st decl masc: béal → béil (slenderised). No article = no mutation.",
+no:"1st decl masc: béal → <strong>béil</strong> (slenderise the final consonant)."},
+
+{q:"Bhí píosa <b>___</b> ar an urlár. (adhmad)",en:"There was a piece of wood on the floor.",
+tip:"1st decl masc, broad ending. Noun+noun. Slenderise.",
+ans:["adhmaid"],
+ok:"Ceart! adhmad → adhmaid (slenderised).",
+no:"1st decl masc: adhmad → <strong>adhmaid</strong> (slenderise)."},
+
+{q:"Is doiligh sos <b>___</b> a bhualadh. (ceapaire)",en:"It's hard to beat a sandwich break.",
+tip:"4th decl masc. Noun+noun. 4th declension = no form change in the genitive.",
+ans:["ceapaire"],
+ok:"Ceart! 4th decl: ceapaire stays the same.",
+no:"4th decl = no change. Answer: <strong>ceapaire</strong>."},
+
+{q:"cluiche <b>___</b> (peil)",en:"a game of football",
+tip:"2nd decl fem. Noun+noun. What's the genitive of 'peil'? (2nd decl adds -e.)",
+ans:["peile"],
+ok:"Ceart! 2nd decl fem: peil → peile.",
+no:"2nd decl fem: peil → <strong>peile</strong> (add -e)."},
+
+{q:"blas <b>___</b> (fíon)",en:"a taste of wine",
+tip:"1st decl masc. Slenderise.",
+ans:["fíona"],
+ok:"Ceart! 1st decl: fíon → fíona. (Note: some 1st decl nouns ending in -n take -a.)",
+no:"1st decl: fíon → <strong>fíona</strong>."},
+
+// ---- B: Gen Sg — With Article (Masculine) ----
+{s:"B",st:"An Ginideach Uatha — Firinscneach le hAlt",ss:"Genitive Singular — Masculine with Article (séimhiú)",
+q:"Bhí doras <b>___</b> faoi ghlas. (an + séipéal)",en:"The door of the chapel was locked.",
+tip:"1st decl masc, s + vowel → t-prefix (not séimhiú). Slenderise.",
+ans:["an tséipéil"],
+ok:"Ceart! s + vowel → t-prefix: an tséipéil.",
+no:"s + vowel → t-prefix. Slenderise: séipéal → séipéil. Answer: <strong>an tséipéil</strong>."},
+
+{q:"éadaí <b>___</b> (an + sagart)",en:"the clothes of the priest",
+tip:"1st decl masc, s + vowel → t-prefix. Slenderise.",
+ans:["an tsagairt"],
+ok:"Ceart! an tsagairt (t-prefix + slenderised).",
+no:"s + vowel → t-prefix. sagart → sagairt. Answer: <strong>an tsagairt</strong>."},
+
+{q:"An raibh tú riamh in Áras <b>___</b>? (an + Uachtarán)",en:"Were you ever in the President's residence?",
+tip:"1st decl masc, vowel-initial. The t-prefix from nominative (an t-Uachtarán) drops in the genitive. Slenderise.",
+ans:["an Uachtaráin","an uachtaráin"],
+ok:"Ceart! t-prefix drops. Slenderised: an Uachtaráin.",
+no:"Vowel-initial masc: t-prefix drops in genitive. Slenderise. Answer: <strong>an Uachtaráin</strong>."},
+
+{q:"Tá bean <b>___</b> imithe. (an + prionsa)",en:"The prince's wife has gone.",
+tip:"4th decl masc. No form change. But masc gen gets séimhiú after 'an'.",
+ans:["an phrionsa"],
+ok:"Ceart! 4th decl unchanged + séimhiú: an phrionsa.",
+no:"4th decl = no form change. Masc gen → séimhiú. Answer: <strong>an phrionsa</strong>."},
+
+{q:"seol <b>___</b> (an + bád)",en:"the sail of the boat",
+tip:"1st decl masc. Séimhiú after 'an'. Slenderise.",
+ans:["an bháid"],
+ok:"Ceart! bád → bháid (séimhiú + slenderised).",
+no:"1st decl masc gen: séimhiú + slenderise. bád → bháid. Answer: <strong>an bháid</strong>."},
+
+{q:"hata <b>___</b> (an + fear)",en:"the hat of the man",
+tip:"1st decl masc. Séimhiú after 'an'. Slenderise.",
+ans:["an fhir"],
+ok:"Ceart! fear → fhir (séimhiú + slenderised).",
+no:"1st decl: fear → fir (slenderise) + séimhiú → fhir. Answer: <strong>an fhir</strong>."},
+
+{q:"Sin creatlach <b>___</b>. (an + corp)",en:"That is the skeleton of the body.",
+tip:"1st decl masc. Séimhiú after 'an'. Slenderise.",
+ans:["an choirp"],
+ok:"Ceart! corp → choirp (séimhiú + slenderised).",
+no:"1st decl: corp → coirp → choirp. Answer: <strong>an choirp</strong>."},
+
+// ---- C: Gen Sg — With Article (Feminine) ----
+{s:"C",st:"An Ginideach Uatha — Baininscneach le hAlt",ss:"Genitive Singular — Feminine with Article ('na', no séimhiú)",
+q:"Tá gúna <b>___</b> scriosta. (an + bábóg)",en:"The doll's dress is ruined.",
+tip:"2nd decl fem. Article changes to 'na' (feminine gen). No séimhiú after 'na'. Slenderise + add -e.",
+ans:["na bábóige"],
+ok:"Ceart! Fem → 'na'. bábóg → bábóige.",
+no:"Fem gen → 'na'. 2nd decl: bábóg → bábóige. Answer: <strong>na bábóige</strong>."},
+
+{q:"Faoi dheireadh <b>___</b> beidh mé réidh. (an + bliain)",en:"By the end of the year I will be ready.",
+tip:"3rd decl fem. Article → 'na'. Genitive ending is -a (broadens).",
+ans:["na bliana"],
+ok:"Ceart! 3rd decl fem: bliain → bliana. Article → na.",
+no:"3rd decl: bliain → bliana (gen ending -a). Fem → 'na'. Answer: <strong>na bliana</strong>."},
+
+{q:"Ní thuigeann gach duine tábhacht <b>___</b> ar na saolta seo. (an + teicneolaíocht)",en:"Not everyone understands the importance of technology these days.",
+tip:"3rd decl fem (-íocht ending → add -a). Article → 'na'.",
+ans:["na teicneolaíochta"],
+ok:"Ceart! 3rd decl: teicneolaíocht → teicneolaíochta.",
+no:"3rd decl adds -a. Fem → 'na'. Answer: <strong>na teicneolaíochta</strong>."},
+
+{q:"Tá an bád ina luí ar ghrinneall <b>___</b>. (an + farraige)",en:"The boat is lying on the bottom of the sea.",
+tip:"4th decl fem. No form change. Article → 'na'.",
+ans:["na farraige"],
+ok:"Ceart! 4th decl unchanged. Fem → 'na farraige'.",
+no:"4th decl = no change. Fem → 'na'. Answer: <strong>na farraige</strong>."},
+
+{q:"Tá boladh láidir ag teacht ó shimléar <b>___</b>. (an + monarcha)",en:"A strong smell is coming from the factory chimney.",
+tip:"5th decl fem. No form change. Article → 'na'. The séimhiú in nominative ('an mhonarcha') drops in the genitive.",
+ans:["na monarcha"],
+ok:"Ceart! 5th decl unchanged. Fem → 'na'. Séimhiú drops.",
+no:"5th decl fem = no form change. Fem gen → 'na'. Answer: <strong>na monarcha</strong>."},
+
+{q:"Is maith liom ainm <b>___</b> sin. (an + girseach)",en:"I like the name of that girl.",
+tip:"2nd decl fem. The -each ending changes to -í (syncopation). Article → 'na'.",
+ans:["na girsí"],
+ok:"Ceart! 2nd decl: girseach → girsí. Fem → 'na'.",
+no:"2nd decl: girseach → girsí (-each → -í). Answer: <strong>na girsí</strong>."},
+
+{q:"lár <b>___</b> (an + cathair)",en:"the centre of the city",
+tip:"2nd decl fem. Syncopation + new ending. Article → 'na'.",
+ans:["na cathrach"],
+ok:"Ceart! 2nd decl: cathair → cathrach (syncopation + -ach).",
+no:"2nd decl: cathair → cathrach. Fem → 'na'. Answer: <strong>na cathrach</strong>."},
+
+{q:"barr <b>___</b> (an + sráid)",en:"the top of the street",
+tip:"2nd decl fem, already slender. Add -e. Article → 'na'.",
+ans:["na sráide"],
+ok:"Ceart! sráid → sráide. Fem → 'na'.",
+no:"2nd decl: sráid → sráide (+e). Answer: <strong>na sráide</strong>."},
+
+// ---- D: Compound Prepositions ----
+{s:"D",st:"Réamhfhocail Chomhshuite",ss:"Compound Prepositions (govern the genitive)",
+q:"Tá na páirceanna ar maos i ndiaidh <b>___</b> a thit. (an + fearthainn)",en:"The parks are soaked after the rain that fell.",
+tip:"'I ndiaidh' is a compound preposition → genitive. 2nd decl fem, already slender → add -e. Article → 'na'.",
+ans:["na fearthainne"],
+ok:"Ceart! Compound prep → gen. fearthainn → fearthainne.",
+no:"Compound prep → gen. Fem → 'na'. Add -e. Answer: <strong>na fearthainne</strong>."},
+
+{q:"Stop sé os comhair <b>___</b> sin. (an + amharclann)",en:"He stopped in front of that theatre.",
+tip:"'Os comhair' = compound prep → genitive. 2nd decl fem, vowel-initial. Slenderise + -e. Does 'na' prefix h- before vowels?",
+ans:["na hamharclainne"],
+ok:"Ceart! amharclann → amharclainne. 'Na' + h- before vowel.",
+no:"Compound prep → gen. amharclann → amharclainne. 'Na' + h-. Answer: <strong>na hamharclainne</strong>."},
+
+{q:"ar son <b>___</b> (an + pobal)",en:"for the sake of the community",
+tip:"'Ar son' = compound prep → genitive. 1st decl masc. Séimhiú after 'an'. Slenderise.",
+ans:["an phobail"],
+ok:"Ceart! pobal → phobail (séimhiú + slenderised).",
+no:"Compound prep → gen. 1st decl masc: pobal → pobail + séimhiú. Answer: <strong>an phobail</strong>."},
+
+{q:"trasna <b>___</b> (an + sráid)",en:"across the street",
+tip:"'Trasna' governs genitive. 2nd decl fem → 'na'. Add -e.",
+ans:["na sráide"],
+ok:"Ceart! trasna na sráide.",
+no:"'Trasna' → gen. Fem → 'na'. sráid → sráide. Answer: <strong>na sráide</strong>."},
+
+{q:"timpeall <b>___</b> (an + cruinne)",en:"around the world",
+tip:"'Timpeall' governs genitive. 'Cruinne' is 4th decl fem (no change). Article → 'na'.",
+ans:["na cruinne"],
+ok:"Ceart! timpeall na cruinne.",
+no:"'Timpeall' → gen. 4th decl, fem → 'na'. Answer: <strong>na cruinne</strong>."},
+
+{q:"cois <b>___</b> (an + tine)",en:"beside the fire",
+tip:"'Cois' governs genitive. 'Tine' is 4th decl fem. Article → 'na'.",
+ans:["na tine"],
+ok:"Ceart! cois na tine.",
+no:"'Cois' → gen. 4th decl, fem → 'na'. Answer: <strong>na tine</strong>."},
+
+// ---- E: Verbal Noun ----
+{s:"E",st:"An tAinm Briathartha",ss:"Verbal Noun — object goes into the genitive",
+q:"Níor chóir duit a bheith ag ithe <b>___</b>. (sceallóga)",en:"You shouldn't be eating chips.",
+tip:"Verbal noun 'ithe' + object → genitive plural. 2nd decl: gen. pl. reverts to base form (drops plural ending).",
+ans:["sceallóg"],
+ok:"Ceart! Gen pl reverts: sceallóga → sceallóg.",
+no:"Verbal noun → gen. Gen pl reverts to base: sceallóga → sceallóg. Answer: <strong>sceallóg</strong>."},
+
+{q:"Tá mé ag ceannach <b>___</b>. (an + carr)",en:"I am buying the car.",
+tip:"Verbal noun 'ceannach' + definite object (with article) → genitive. 1st decl masc. Séimhiú + slenderise.",
+ans:["an chairr"],
+ok:"Ceart! VN + definite object → gen. carr → chairr.",
+no:"VN + article → gen. 1st decl: carr → cairr + séimhiú. Answer: <strong>an chairr</strong>."},
+
+{q:"Tá sí ag déanamh <b>___</b>. (an + obair)",en:"She is doing the work.",
+tip:"Verbal noun 'déanamh' + definite object → genitive. 2nd decl fem: obair → oibre (syncopation + -e). Article → 'na'. Vowel → h-prefix.",
+ans:["na hoibre"],
+ok:"Ceart! VN + definite → gen. obair → oibre. Fem → 'na' + h-.",
+no:"VN + definite → gen. obair → oibre. Fem → 'na' + h-. Answer: <strong>na hoibre</strong>."},
+
+{q:"Tá sé ag ól <b>___</b>. (bainne)",en:"He is drinking milk.",
+tip:"VN 'ól' + indefinite object (no article, no adjective) → genitive. 'Bainne' is 4th decl — no form change.",
+ans:["bainne"],
+ok:"Ceart! 4th decl = no change. bainne stays.",
+no:"VN → gen. 4th decl = no change. Answer: <strong>bainne</strong>."},
+
+// ---- E2: VN Exception ----
+{s:"E2",st:"Eisceacht: Ainm Briathartha + Aidiacht gan Alt",ss:"Exception: VN + adjective without article → noun stays NOMINATIVE",
+q:"Tá sé ag déanamh <b>___</b>. (obair mhaith)",en:"He is doing good work.",
+tip:"KEY EXCEPTION: When a VN object has an adjective but NO article, the noun stays in the NOMINATIVE. 'Obair' stays as 'obair'. The adjective follows normal nom rules (fem → séimhiú).",
+ans:["obair mhaith"],
+ok:"Ceart! VN + adj (no article) = noun stays nominative: obair mhaith.",
+no:"KEY EXCEPTION: VN + adj without article → noun stays nom. Answer: <strong>obair mhaith</strong>."},
+
+{q:"Tá sé ag ceannach <b>___</b>. (carr mór)",en:"He is buying a big car.",
+tip:"Same exception: VN + adjective without article → noun stays NOMINATIVE. 'Carr' stays as 'carr', adjective follows normal rules.",
+ans:["carr mór"],
+ok:"Ceart! VN + adj (no article) = noun stays nominative: carr mór.",
+no:"Exception: VN + adj without article → noun stays nom. Answer: <strong>carr mór</strong>."},
+
+// ---- F: Quantity Words ----
+{s:"F",st:"Cainníocht Neamhchinnte + Réamhfhocail Speisialta",ss:"Indefinite Quantity Words & Special Prepositions (govern genitive)",
+q:"Níor chaill mé mórán <b>___</b> i mbliana. (rang)",en:"I didn't miss many classes this year.",
+tip:"'Mórán' = quantity word → genitive plural. 'Rang' is 3rd decl with a STRONG genitive plural (gen pl = nom pl = ranganna).",
+ans:["ranganna"],
+ok:"Ceart! 'Mórán' → gen pl. 3rd decl strong: ranganna.",
+no:"'Mórán' → gen pl. 3rd decl, strong gen pl = nom pl form. Answer: <strong>ranganna</strong>."},
+
+{q:"Bhí bolg lán <b>___</b> ag an pháiste sin. (milseán)",en:"That child had a belly full of sweets.",
+tip:"'Lán' (full of) → genitive. Gen pl. 1st decl: gen pl reverts to nom sg form.",
+ans:["milseán"],
+ok:"Ceart! 'Lán' → gen pl. 1st decl reverts: milseán.",
+no:"'Lán' → gen. 1st decl gen pl = nom sg. Answer: <strong>milseán</strong>."},
+
+{q:"barraíocht <b>___</b> (obair)",en:"too much work",
+tip:"'Barraíocht' = quantity word → genitive singular. 2nd decl fem: obair → oibre.",
+ans:["oibre"],
+ok:"Ceart! barraíocht → gen. obair → oibre.",
+no:"Quantity word → gen. obair → oibre. Answer: <strong>oibre</strong>."},
+
+{q:"beagán <b>___</b> (im)",en:"a little butter",
+tip:"'Beagán' = quantity word → genitive. 'Im' (butter) is 3rd decl. Gen → ima.",
+ans:["ime"],
+ok:"Ceart! beagán ime. im → ime.",
+no:"Quantity word → gen. im → ime. Answer: <strong>ime</strong>."},
+
+// ---- G: Genitive Plural ----
+{s:"G",st:"An Ginideach Iolra",ss:"Genitive Plural — 'na' + urú (eclipsis)",
+q:"hataí <b>___</b> (na + fir)",en:"the hats of the men",
+tip:"Gen pl. 'Na' + urú. 1st decl: gen pl reverts to nom sg (fear). f → bhf.",
+ans:["na bhfear"],
+ok:"Ceart! Gen pl: fear. f → bhf = na bhfear.",
+no:"Gen pl reverts: fir → fear. Urú: f → bhf. Answer: <strong>na bhfear</strong>."},
+
+{q:"cótaí <b>___</b> (na + mná)",en:"the coats of the women",
+tip:"Irregular 'bean'. Gen pl stem = 'ban'. 'Na' + urú: b → mb.",
+ans:["na mban"],
+ok:"Ceart! Irregular: bean gen pl = ban. b → mb = na mban.",
+no:"Irregular: gen pl of bean = ban. Urú: b → mb. Answer: <strong>na mban</strong>."},
+
+{q:"ainmneacha <b>___</b> (na + mic)",en:"the names of the sons",
+tip:"Gen pl. 1st decl reverts: mic → mac. 'Na' + urú — but does m- visibly eclipse?",
+ans:["na mac"],
+ok:"Ceart! mac: m- doesn't visibly eclipse. na mac.",
+no:"Gen pl reverts: mic → mac. m- has no visible urú. Answer: <strong>na mac</strong>."},
+
+{q:"tithe <b>___</b> (na + dochtúir)",en:"the houses of the doctors",
+tip:"Gen pl. 3rd decl 'dochtúir'. Strong plural (dochtúirí ≠ dochtúir). Strong gen pl = nom pl form. 'Na' + urú: d → nd.",
+ans:["na ndochtúirí"],
+ok:"Ceart! Strong: gen pl = nom pl = dochtúirí. d → nd.",
+no:"Strong gen pl = nom pl. dochtúirí. Urú: d → nd. Answer: <strong>na ndochtúirí</strong>."},
+
+{q:"ainmneacha <b>___</b> (na + cailín)",en:"the names of the girls",
+tip:"Gen pl. 4th decl 'cailín'. Strong plural (cailíní ≠ cailín). Gen pl = nom pl. 'Na' + urú: c → gc.",
+ans:["na gcailíní"],
+ok:"Ceart! Strong: gen pl = cailíní. c → gc.",
+no:"Strong gen pl = nom pl. cailíní. Urú: c → gc. Answer: <strong>na gcailíní</strong>."},
+
+{q:"obair <b>___</b> (na + bean)",en:"the work of the women",
+tip:"Gen pl of irregular 'bean'. Gen pl = 'ban'. Urú: b → mb.",
+ans:["na mban"],
+ok:"Ceart! bean gen pl = ban. b → mb.",
+no:"Irregular: bean gen pl = ban. Urú. Answer: <strong>na mban</strong>."},
+
+// ---- H: Adjective Agreement ----
+{s:"H",st:"Aidiachtaí sa Ghinideach",ss:"Adjective Agreement in the Genitive",
+q:"Tá Síle ag lomadh an fhéir <b>___</b>. (fada)",en:"Síle is mowing the long grass.",
+tip:"MASC gen sg: adjective gets séimhiú. 'Fada' is 3rd decl adj (ends in vowel) — just séimhiú, no slenderising needed.",
+ans:["fhada"],
+ok:"Ceart! Masc gen sg: séimhiú. fada → fhada.",
+no:"Masc gen sg = séimhiú on adj. fada → fhada. Answer: <strong>fhada</strong>."},
+
+{q:"Tá mé ag lorg an chait <b>___</b>. (dubh)",en:"I am looking for the black cat.",
+tip:"MASC gen sg: adjective slenderises + séimhiú. 'Dubh' is 1st decl adj — slenderise AND séimhiú.",
+ans:["dhuibh"],
+ok:"Ceart! Masc gen sg: dubh → duibh (slenderise) → dhuibh (séimhiú).",
+no:"Masc gen sg: slenderise + séimhiú. dubh → duibh → dhuibh. Answer: <strong>dhuibh</strong>."},
+
+{q:"Cheannaigh sí teach an athar <b>___</b> s'aici. (mór)",en:"She bought her grandfather's house.",
+tip:"MASC gen sg: adjective slenderises + séimhiú. 'Mór' is 1st decl adj.",
+ans:["mhóir"],
+ok:"Ceart! Masc gen sg: mór → móir (slenderise) → mhóir (séimhiú).",
+no:"Masc gen sg: slenderise + séimhiú. mór → móir → mhóir. Answer: <strong>mhóir</strong>."},
+
+{q:"Cad é ainm na sráide <b>___</b>? (caol)",en:"What is the name of the narrow street?",
+tip:"FEM gen sg: adjective takes genitive form (-e or slenderise+e) but NO séimhiú. 'Caol' is 1st decl adj → add -e.",
+ans:["caoile"],
+ok:"Ceart! Fem gen sg: caol → caoile (add -e). No séimhiú.",
+no:"Fem gen sg: add -e, NO séimhiú. caol → caoile. Answer: <strong>caoile</strong>."},
+
+{q:"Táimid ag moladh na hoibre <b>___</b>. (maith)",en:"We are praising the good work.",
+tip:"FEM gen sg: adjective takes genitive form but NO séimhiú. 'Maith' → 'maithe' (add -e).",
+ans:["maithe"],
+ok:"Ceart! Fem gen sg: maith → maithe. No séimhiú.",
+no:"Fem gen sg: maith → maithe (add -e). NO séimhiú. Answer: <strong>maithe</strong>."},
+
+{q:"muintir na <b>___</b> (áit, beag)",en:"the people of the small place",
+tip:"FEM gen sg: 'áit' → 'áite'. Adj 'beag' is 1st decl → genitive fem form: add -e. No séimhiú on fem.",
+ans:["háite bige"],
+ok:"Ceart! áit → áite (+ h- after na). beag → bige (1st decl adj fem gen). No séimhiú.",
+no:"Fem gen sg: áit → áite (h- after na). beag → bige (adj gen form). Answer: <strong>háite bige</strong>."},
+
+{q:"Tá mé ag scríobh na leabhar <b>___</b>. (suimiúil)",en:"I am writing the interesting books.",
+tip:"WEAK gen pl (leabhar gen pl = leabhar nom sg). Rule: adjective stays completely UNCHANGED.",
+ans:["suimiúil"],
+ok:"Ceart! Weak gen pl = adjective unchanged: suimiúil.",
+no:"Weak gen pl: adjective stays in nom sg form, no mutations. Answer: <strong>suimiúil</strong>."},
+
+{q:"Tá siad ag canadh na n-amhrán <b>___</b>. (Gaelach)",en:"They are singing the Irish songs.",
+tip:"WEAK gen pl (amhrán gen pl = amhrán nom sg). Adjective stays unchanged.",
+ans:["Gaelach"],
+ok:"Ceart! Weak gen pl = adjective unchanged: Gaelach.",
+no:"Weak gen pl: no change. Answer: <strong>Gaelach</strong>."},
+
+{q:"Gort na gcrann <b>___</b>. (beag)",en:"The field of the small trees.",
+tip:"WEAK gen pl (crann gen pl = crann nom sg). Adjective stays unchanged.",
+ans:["beag"],
+ok:"Ceart! Weak gen pl = adjective unchanged: beag.",
+no:"Weak gen pl: no change. Answer: <strong>beag</strong>."},
+
+{q:"Tá Seán ag deisiú na gcathaoireacha <b>___</b>. (briste)",en:"Seán is fixing the broken chairs.",
+tip:"STRONG gen pl (cathaoireacha ≠ cathaoir). 'Briste' is 3rd decl adj (invariable) — no change.",
+ans:["briste"],
+ok:"Ceart! Strong gen pl + 3rd decl adj (invariable) = no change.",
+no:"Strong gen pl. 3rd decl adj = no change. Answer: <strong>briste</strong>."},
+
+{q:"Táimid ag moladh na bpáistí <b>___</b>. (sásta)",en:"We are praising the happy children.",
+tip:"STRONG gen pl (páistí ≠ páiste). 'Sásta' is 3rd decl adj — no change.",
+ans:["sásta"],
+ok:"Ceart! Strong gen pl + 3rd decl adj = no change.",
+no:"Strong gen pl. 3rd decl adj = no change. Answer: <strong>sásta</strong>."},
+
+{q:"Tá na fir ag ní na bplátaí <b>___</b>. (cáidheach)",en:"The men are washing the dirty plates.",
+tip:"STRONG gen pl (plátaí ≠ pláta). 'Cáidheach' is 1st decl adj — takes plural form: add -a.",
+ans:["cáidheacha"],
+ok:"Ceart! Strong gen pl + 1st decl adj = plural form: cáidheacha.",
+no:"Strong gen pl. 1st decl adj takes plural form (-a). cáidheach → cáidheacha. Answer: <strong>cáidheacha</strong>."},
+
+// ---- I: Trick Questions ----
+{s:"I",st:"Ceisteanna Cleasacha — Ní Ginideach i gCónaí!",ss:"Trick Questions — not always genitive! Identify the correct case.",
+q:"Tá fearg an domhain ar <b>___</b>. (an + oifigeach)",en:"The officer is absolutely furious.",
+tip:"'Ar' = simple preposition → DATIVE (= nominative). The noun doesn't change. Vowel-initial: no visible séimhiú. The t- from nominative (an t-oifigeach) drops in the dative.",
+ans:["an oifigeach"],
+ok:"Ceart! Simple prep → dative. No change: an oifigeach.",
+no:"'Ar' = simple prep → dative. No change. Answer: <strong>an oifigeach</strong>."},
+
+{q:"Sílim go mbeidh <b>___</b> sin iontach spéisiúil. (na + taispeántas)",en:"I think those exhibitions will be very interesting.",
+tip:"Subject of 'mbeidh' → NOMINATIVE plural. 1st decl: slenderise for plural.",
+ans:["na taispeántais"],
+ok:"Ceart! Subject → nom pl. taispeántas → taispeántais.",
+no:"Subject → nom pl. Slenderise. Answer: <strong>na taispeántais</strong>."},
+
+{q:"Bhí <b>___</b> sa scrúdú an-deacair. (na + abairt)",en:"The sentences in the exam were very difficult.",
+tip:"Subject of 'bhí' → NOMINATIVE plural. 2nd decl fem: plural adds -í. 'Na' + h- before vowel.",
+ans:["na habairtí"],
+ok:"Ceart! Subject → nom pl. abairt → abairtí. na + h-.",
+no:"Subject → nom pl. abairt → abairtí. Answer: <strong>na habairtí</strong>."},
+
+{q:"Bhain an gadaí <b>___</b> a bhí ar a smig de féin. (an + féasóg)",en:"The thief removed the beard that was on his own chin.",
+tip:"'Féasóg' is the direct object of 'bhain' (conjugated verb) → ACCUSATIVE (= nominative). Feminine nom → séimhiú after article.",
+ans:["an fhéasóg"],
+ok:"Ceart! Object of conjugated verb → accusative (= nom). Fem → séimhiú: an fhéasóg.",
+no:"Object of conjugated verb → acc/nom. Fem → séimhiú. Answer: <strong>an fhéasóg</strong>."},
+
+{q:"Tá <b>___</b> sin ró-leadránach dom. (an + filíocht)",en:"That poetry is too boring for me.",
+tip:"Subject of 'Tá' → NOMINATIVE. 3rd decl fem. Fem nom → séimhiú after article.",
+ans:["an fhilíocht"],
+ok:"Ceart! Subject → nom. Fem → séimhiú: an fhilíocht.",
+no:"Subject → nom. Fem → séimhiú. Answer: <strong>an fhilíocht</strong>."},
+
+{q:"Bím <b>___</b> go han-mhinic. (i + an + Gaeltacht)",en:"I am in the Gaeltacht very often.",
+tip:"'I' = simple preposition → DATIVE. i + an → 'sa'. Séimhiú in Ulster.",
+ans:["sa Ghaeltacht","sa ghaeltacht"],
+ok:"Ceart! Simple prep → dative. i + an → sa. Séimhiú: sa Ghaeltacht.",
+no:"Simple prep → dative. i + an → sa + séimhiú. Answer: <strong>sa Ghaeltacht</strong>."},
+
+{q:"Tá <b>___</b> an-mhaith sa scoil seo. (na + múinteoir)",en:"The teachers in this school are very good.",
+tip:"Subject of 'Tá' → NOMINATIVE plural. 3rd decl: add -í.",
+ans:["na múinteoirí"],
+ok:"Ceart! Subject → nom pl. múinteoir → múinteoirí.",
+no:"Subject → nom pl. 3rd decl adds -í. Answer: <strong>na múinteoirí</strong>."},
+
+{q:"Beidh <b>___</b> anseo ar ball. (na + cailín)",en:"The girls will be here shortly.",
+tip:"Subject of 'beidh' → NOMINATIVE plural. 4th decl: add -í.",
+ans:["na cailíní"],
+ok:"Ceart! Subject → nom pl. cailín → cailíní.",
+no:"Subject → nom pl. Answer: <strong>na cailíní</strong>."},
+
+{q:"Tá na <b>___</b> sin deacair. (ábhar)",en:"Those subjects are difficult.",
+tip:"Subject of 'Tá' → NOMINATIVE plural. 1st decl: slenderise. 'Na' + h- before vowel.",
+ans:["hábhair"],
+ok:"Ceart! Nom pl. ábhar → ábhair. na + h- = hábhair.",
+no:"Nom pl. Slenderise + h-. Answer: <strong>hábhair</strong>."},
+
+{q:"Bhí an maor ina sheasamh in aice leis <b>___</b>. (an + eitleán)",en:"The guard was standing beside the airplane.",
+tip:"The exam treats this as DATIVE (simple preposition 'le' + article = 'leis an'). The noun stays in nominative form. The t-prefix from nom (an t-eitleán) drops in the dative.",
+ans:["an eitleán"],
+ok:"Ceart! Dative: leis an eitleán. Noun unchanged, t- drops.",
+no:"Dative (simple prep + article). t- drops. No change. Answer: <strong>an eitleán</strong>."},
+
+{q:"Is fuath leis na páistí <b>___</b> sin. (na + milseán)",en:"The children hate those sweets.",
+tip:"'Na milseáin' are the OBJECT of the copular construction — ACCUSATIVE (= nominative plural). 1st decl nom pl: slenderise.",
+ans:["na milseáin"],
+ok:"Ceart! Accusative (= nom pl). milseán → milseáin.",
+no:"Object of copular verb → accusative (= nom pl). milseán → milseáin. Answer: <strong>na milseáin</strong>."},
+
+{q:"Ar chuala tú <b>___</b> a tháinig uaidh? (an + caint)",en:"Did you hear the talk that came from him?",
+tip:"'Caint' is the direct object of the conjugated verb 'chuala' → ACCUSATIVE (= nominative). Feminine nom → séimhiú. NOT genitive (only verbal nouns trigger genitive on their objects).",
+ans:["an chaint"],
+ok:"Ceart! Object of conjugated verb → acc (= nom). Fem → séimhiú: an chaint.",
+no:"Object of conjugated verb (NOT verbal noun) → acc/nom. Fem → séimhiú. Answer: <strong>an chaint</strong>."},
+
+{q:"Cuir barr ar <b>___</b>. (an + buidéal)",en:"Put a lid on the bottle.",
+tip:"'Ar' = simple preposition → DATIVE. Séimhiú in Ulster. Noun form unchanged.",
+ans:["an bhuidéal"],
+ok:"Ceart! Simple prep → dative. Séimhiú: an bhuidéal.",
+no:"Simple prep → dative. Séimhiú in Ulster. Answer: <strong>an bhuidéal</strong>."},
+
+// ---- J: Right or Wrong ----
+{s:"J",st:"Ceart nó Mícheart?",ss:"Right or Wrong? Identify errors.",type:"rw",
+q:"Thaistil siad trí an bhaile mhór.",en:"They travelled through the big town.",
+tip:"Does 'trí' contract with 'an'?",
+rw:"wrong",
+ok:"Ceart — it IS wrong! 'Trí + an' → <strong>tríd an</strong>. Missing the contraction.",
+no:"It IS wrong. 'Trí + an' must contract to <strong>tríd an</strong>."},
+
+{type:"rw",q:"Chum sé amhráin Ghaelacha.",en:"He composed Irish songs.",
+tip:"Nom pl. Slender-ending noun → adj gets séimhiú + plural?",
+rw:"right",
+ok:"Ceart — it IS right! Nom pl 'amhráin' ends in slender consonant → adj: séimhiú + plural form: Ghaelacha.",
+no:"This sentence IS correct. Slender-ending nom pl → adj séimhiú + plural."},
+
+{type:"rw",q:"Theip air sa scrúdú tiomáinte.",en:"He failed the driving test.",
+tip:"Is 'tiomáinte' the genitive or the past participle? A driving test = test OF driving → genitive of the verbal noun.",
+rw:"wrong",
+ok:"Ceart — it IS wrong! 'Tiomáinte' is the past participle. The genitive of 'tiomáint' (3rd decl) is <strong>tiomána</strong>.",
+no:"It IS wrong. Genitive of 'tiomáint' = <strong>tiomána</strong>, not the participle 'tiomáinte'."},
+
+{type:"rw",q:"Cheannaigh sí teach an athar mhóir s'aici nuair a fuair sé bás.",en:"She bought her grandfather's house when he died.",
+tip:"Check: athair (5th decl) genitive? Adjective in masc gen sg (slenderise + séimhiú)?",
+rw:"right",
+ok:"Ceart — it IS right! 5th decl: athair → athar. Adj masc gen sg: mór → mhóir.",
+no:"This IS correct. athair → athar (5th decl). mór → mhóir (masc gen sg adj)."},
+
+{type:"rw",q:"Tá Síle ag lomadh an fhéir fada.",en:"Síle is mowing the long grass.",
+tip:"Masc gen sg adjective — does 'fada' need séimhiú?",
+rw:"wrong",
+ok:"Ceart — it IS wrong! Masc gen sg: adj needs séimhiú. fada → <strong>fhada</strong>.",
+no:"It IS wrong. Masc gen sg → séimhiú on adj. Should be <strong>fhada</strong>."},
+
+{type:"rw",q:"Cad é ainm na sráide chaoile?",en:"What is the name of the narrow street?",
+tip:"Fem gen sg adjective — should there be séimhiú?",
+rw:"wrong",
+ok:"Ceart — it IS wrong! Fem gen sg: NO séimhiú on adj. Should be <strong>caoile</strong> (without séimhiú).",
+no:"It IS wrong. Fem gen sg = NO séimhiú. Should be na sráide <strong>caoile</strong>."},
+
+{type:"rw",q:"Tá sé ag scuabadh na sráideanna salacha.",en:"He is sweeping the dirty streets.",
+tip:"Strong gen pl + 1st decl adj. Does the adjective take its plural form?",
+rw:"right",
+ok:"Ceart — it IS right! Strong gen pl + 1st decl adj = plural form: salacha.",
+no:"This IS correct. Strong gen pl + 1st decl adj → plural form (-a): salacha."},
+
+{type:"rw",q:"Tá mé ag scríobh na leabhar shuimiúil.",en:"I am writing the interesting books.",
+tip:"Weak gen pl — does the adjective get séimhiú?",
+rw:"wrong",
+ok:"Ceart — it IS wrong! Weak gen pl = adjective UNCHANGED. No séimhiú. Should be <strong>suimiúil</strong>.",
+no:"It IS wrong. Weak gen pl = no change to adj. Should be <strong>suimiúil</strong> (no séimhiú)."},
+];
+
+// ===== BUILD QUIZ HTML =====
+let html='',qIdx=0,curSec='';
+Q.forEach((q,i)=>{
+  if(q.s && q.s!==curSec){
+    curSec=q.s;
+    html+=`<div class="stitle">${q.s}. ${q.st}</div><div class="ssub">${q.ss}</div>`;
+  }
+  qIdx=i+1;
+  const id='q'+qIdx;
+  if(q.type==='rw'){
+    html+=`<div class="qc" id="${id}"><div class="qn">Ceist ${qIdx}</div>
+<div class="qp">${q.q}</div><div class="qe">${q.en}</div>
+<div class="qt">${q.tip}</div>
+<div class="rw"><button class="rb" id="rc${qIdx}" onclick="chkRW(${i},'right')">Ceart ✓</button>
+<button class="rb" id="rw${qIdx}" onclick="chkRW(${i},'wrong')">Mícheart ✗</button></div>
+<div class="qf" id="f${qIdx}"></div></div>`;
+  } else {
+    html+=`<div class="qc" id="${id}"><div class="qn">Ceist ${qIdx}</div>
+<div class="qp">${q.q}</div><div class="qe">${q.en}</div>
+<div class="qt">${q.tip}</div>
+<div class="qr"><input class="qi" id="i${qIdx}" placeholder="Scríobh do fhreagra…" autocomplete="off">
+<button class="qb" onclick="chk(${i})">Seiceáil</button></div>
+<div class="qf" id="f${qIdx}"></div></div>`;
+  }
+});
+html+=`<div class="rw2"><button class="rbtn" onclick="reset()">Tosaigh Arís / Reset</button></div>`;
+document.getElementById('tab-quiz').innerHTML=
+`<div class="sbar"><span class="st" id="sT">0 / 0</span><div class="pw"><div class="pf" id="pF"></div></div><span class="at" id="aT">0 of ${Q.length} answered</span></div>`+html;
+
+// ===== BUILD NOTES HTML =====
+document.getElementById('tab-notes').innerHTML=`
+<div class="ns"><h3>1. Cathain a úsáidtear an Tuiseal Ginideach? — When is the Genitive Used?</h3>
+
+<h4>a) Dhá ainmfhocal faoi réir a chéile — Two nouns governing each other</h4>
+<p>When one noun defines, qualifies, or specifies another — "the X of Y" — the second noun goes into the genitive. This includes ownership.</p>
+<div class="eb">ainm <strong>fir</strong> (a man's name) · cóta <strong>fir</strong> (a man's coat) · doras an <strong>tséipéil</strong> (the door of the chapel)</div>
+
+<h4>b) I ndiaidh ainm briathartha — After a Verbal Noun</h4>
+<p>When a verbal noun (ag ithe, ag scríobh, ag lorg, etc.) takes a direct object, that object goes into the genitive.</p>
+<div class="eb">ag déanamh <strong>oibre</strong> (doing work) · ag ceannach an <strong>chairr</strong> (buying the car) · ag ithe <strong>sceallóg</strong> (eating chips)</div>
+<div class="wn"><strong>KEY EXCEPTION:</strong> When the VN object has an <strong>adjective but NO article</strong>, the noun stays in the NOMINATIVE:<br>
+ag déanamh <strong>obair mhaith</strong> (doing good work — NOT oibre maithe)<br>
+ag ceannach <strong>carr mór</strong> (buying a big car — NOT cairr mhóir)<br>
+BUT with article: ag déanamh <strong>na hoibre</strong> (doing the work — genitive)</div>
+
+<h4>c) I ndiaidh réamhfhocal comhshuite — After a Compound Preposition</h4>
+<p>Compound (multi-word) prepositions always govern the genitive.</p>
+<div class="eb">ar son (for the sake of) · os comhair (in front of) · i ndiaidh (after) · ar feadh (for the duration of) · i rith (during) · faoi dheireadh (by the end of) · i lár (in the middle of)</div>
+
+<h4>d) Cainníocht neamhchinnte — Indefinite Quantity</h4>
+<p>Words expressing amount or extent govern the genitive: mórán (many), beagán (few/little), barraíocht (too much), cuid mhór (a great deal), lán (full of), go leor (plenty).</p>
+<div class="eb">mórán <strong>ranganna</strong> (many classes) · barraíocht <strong>oibre</strong> (too much work) · beagán <strong>ime</strong> (a little butter)</div>
+
+<h4>e) I ndiaidh réamhfhocal speisialta — After Special Prepositions</h4>
+<p>These prepositions govern the genitive: <strong>timpeall</strong> (around), <strong>chun</strong> (to/towards), <strong>cois</strong> (beside), <strong>trasna</strong> (across), <strong>dála</strong> (like/regarding), <strong>fearacht</strong> (like).</p>
+<div class="eb">timpeall na <strong>cruinne</strong> (around the world) · cois na <strong>tine</strong> (beside the fire) · trasna na <strong>sráide</strong> (across the street)</div>
+</div>
+
+<div class="ns"><h3>2. Na Díochlaontaí — The Five Declensions</h3>
+<table class="gt"><tr><th>Díochlaonadh</th><th>Nod (Clue)</th><th>Infhilleadh (Inflection)</th><th>Inscne (Gender)</th></tr>
+<tr><td>1st</td><td>Slenderise (caolú)</td><td>+ i / + igh</td><td>Masculine</td></tr>
+<tr><td>2nd</td><td>Slenderise</td><td>+ e / + í</td><td>Feminine (exceptions: im, sliabh)</td></tr>
+<tr><td>3rd</td><td>Broaden (leathnú)</td><td>+ a</td><td>Mixed (masc & fem)</td></tr>
+<tr><td>4th</td><td>No change (X)</td><td>Ends in vowel</td><td>Mixed</td></tr>
+<tr><td>5th</td><td>Various / irregular</td><td>+ ach/each, syncopation, etc.</td><td>Mostly feminine</td></tr></table>
+
+<h4>An Chéad Díochlaonadh — 1st Declension (masculine)</h4>
+<p>Genitive singular: <strong>slenderise</strong> (insert 'i' before final consonant).</p>
+<table class="gt"><tr><th>Nom. Sg.</th><th>Gen. Sg.</th></tr>
+<tr><td>béal</td><td>béil</td></tr><tr><td>bád</td><td>báid</td></tr>
+<tr><td>fear</td><td>fir</td></tr><tr><td>sagart</td><td>sagairt</td></tr>
+<tr><td>séipéal</td><td>séipéil</td></tr><tr><td>cat</td><td>cait</td></tr>
+<tr><td>Uachtarán</td><td>Uachtaráin</td></tr><tr><td>corp</td><td>coirp</td></tr></table>
+
+<h4>An Dara Díochlaonadh — 2nd Declension (mostly feminine)</h4>
+<p>Genitive singular: slenderise + add ending, usually <strong>-e</strong>, sometimes <strong>-í</strong>.</p>
+<table class="gt"><tr><th>Nom. Sg.</th><th>Gen. Sg.</th><th>Pattern</th></tr>
+<tr><td>bábóg</td><td>bábóige</td><td>slenderise + -e</td></tr>
+<tr><td>caint</td><td>cainte</td><td>already slender + -e</td></tr>
+<tr><td>fearthainn</td><td>fearthainne</td><td>already slender + -e</td></tr>
+<tr><td>amharclann</td><td>amharclainne</td><td>slenderise + -e</td></tr>
+<tr><td>sráid</td><td>sráide</td><td>already slender + -e</td></tr>
+<tr><td>obair</td><td>oibre</td><td>syncopation + -e</td></tr>
+<tr><td>girseach</td><td>girsí</td><td>-each → -í</td></tr>
+<tr><td>cathair</td><td>cathrach</td><td>syncopation + -ach</td></tr></table>
+
+<h4>An Tríú Díochlaonadh — 3rd Declension (mixed gender)</h4>
+<p>Genitive singular: add <strong>-a</strong> (sometimes with syncopation).</p>
+<table class="gt"><tr><th>Nom. Sg.</th><th>Gen. Sg.</th><th>Gender</th></tr>
+<tr><td>teicneolaíocht</td><td>teicneolaíochta</td><td>fem</td></tr>
+<tr><td>filíocht</td><td>filíochta</td><td>fem</td></tr>
+<tr><td>Gaeltacht</td><td>Gaeltachta</td><td>fem</td></tr>
+<tr><td>bliain</td><td>bliana</td><td>fem</td></tr>
+<tr><td>rang</td><td>ranga</td><td>masc</td></tr>
+<tr><td>tiomáint</td><td>tiomána</td><td>fem (verbal noun)</td></tr>
+<tr><td>im</td><td>ime</td><td>masc</td></tr></table>
+
+<h4>An Ceathrú Díochlaonadh — 4th Declension (mixed gender)</h4>
+<p>Genitive singular = nominative singular. <strong>No change.</strong></p>
+<div class="eb">farraige (f) · prionsa (m) · ceapaire (m) · cailín (m) · tine (f) · cruinne (f) · bainne (m)</div>
+
+<h4>An Cúigiú Díochlaonadh — 5th Declension (mostly irregular)</h4>
+<table class="gt"><tr><th>Nom. Sg.</th><th>Gen. Sg.</th><th>Pattern</th></tr>
+<tr><td>athair</td><td>athar</td><td>syncopation (drop vowel)</td></tr>
+<tr><td>monarcha</td><td>monarcha</td><td>no change (like 4th)</td></tr>
+<tr><td>bean</td><td>mná</td><td>completely irregular</td></tr></table>
+</div>
+
+<div class="ns"><h3>3. An tAlt sa Ghinideach — The Article in the Genitive</h3>
+
+<h4>Ginideach Uatha — Genitive Singular</h4>
+<div class="rl"><strong>Firinscneach (Masculine):</strong> Article = <strong>"an"</strong>. Noun gets <strong>séimhiú</strong>.<br>
+<strong>Baininscneach (Feminine):</strong> Article changes to <strong>"na"</strong>. <strong>No séimhiú</strong>. Prefix <strong>h-</strong> before vowels.</div>
+
+<table class="gt"><tr><th></th><th>Firinscneach (Masc)</th><th>Baininscneach (Fem)</th></tr>
+<tr><td>Alt (Article)</td><td>an</td><td>na</td></tr>
+<tr><td>Athrú tosaigh (Mutation)</td><td>séimhiú</td><td>gan athrú (h- roimh ghuta)</td></tr>
+<tr><td>Sampla</td><td>an <strong>ch</strong>ait</td><td>na sráid<strong>e</strong></td></tr></table>
+
+<h4>Riail an 's' — The s-Rule (masculine genitive)</h4>
+<div class="rl">When a masculine noun starts with <strong>s + vowel, l, n, or r</strong>, it takes a <strong>t-prefix</strong> instead of séimhiú: an <strong>t</strong>sagairt, an <strong>t</strong>séipéil, an <strong>t</strong>seanfhocail.</div>
+
+<h4>Riail na nDéadach — The Dental Rule</h4>
+<div class="rl"><strong>d-</strong> and <strong>t-</strong> are never lenited after the article.</div>
+
+<h4>Ainmfhocail dar tús guta — Vowel-Initial Masculine Nouns</h4>
+<div class="rl">Ainmneach (Nom): an <strong>t-</strong>Uachtarán (t-prefix).<br>
+Ginideach (Gen): an Uachtaráin (t-prefix <strong>drops</strong>).<br>
+Tabharthach (Dat): an oifigeach (t-prefix <strong>drops</strong>).</div>
+
+<h4>Ginideach Iolra — Genitive Plural</h4>
+<div class="rl">For <strong>all genders</strong>: article = <strong>"na"</strong> + <strong>urú</strong> (eclipsis).<br>
+b→mb, c→gc, d→nd, f→bhf, g→ng, p→bp, t→dt, vowel→n-<br>
+Note: m- does not visibly eclipse.</div>
+</div>
+
+<div class="ns"><h3>4. Tréaniolraí agus Lagiolraí — Strong and Weak Plurals</h3>
+
+<div class="rl"><strong>Lagiolra (Weak Plural):</strong> The genitive plural base form = the nominative singular base form.<br>
+A plural is weak if the nom pl is formed by:<br>
+— <strong>Slenderising</strong> the nom sg (e.g. fear → fir)<br>
+— <strong>Adding -a</strong> to the nom sg (e.g. fuinneog → fuinneoga)<br><br>
+<strong>Tréaniolra (Strong Plural):</strong> The genitive plural base form = the nominative plural base form.<br>
+<strong>Every other type of plural is strong.</strong></div>
+
+<table class="gt"><tr><th>Type</th><th>Nom Sg</th><th>Nom Pl</th><th>Gen Pl</th></tr>
+<tr><td>Lag (Weak)</td><td>fear</td><td>fir</td><td><strong>fear</strong> (= nom sg)</td></tr>
+<tr><td>Lag (Weak)</td><td>fuinneog</td><td>fuinneoga</td><td><strong>fuinneog</strong> (= nom sg)</td></tr>
+<tr><td>Lag (Weak)</td><td>leabhar</td><td>leabhair</td><td><strong>leabhar</strong> (= nom sg)</td></tr>
+<tr><td>Lag (Weak)</td><td>crann</td><td>crainn</td><td><strong>crann</strong> (= nom sg)</td></tr>
+<tr><td>Tréan (Strong)</td><td>múinteoir</td><td>múinteoirí</td><td><strong>múinteoirí</strong> (= nom pl)</td></tr>
+<tr><td>Tréan (Strong)</td><td>cathaoir</td><td>cathaoireacha</td><td><strong>cathaoireacha</strong> (= nom pl)</td></tr>
+<tr><td>Tréan (Strong)</td><td>páiste</td><td>páistí</td><td><strong>páistí</strong> (= nom pl)</td></tr>
+<tr><td>Tréan (Strong)</td><td>rang</td><td>ranganna</td><td><strong>ranganna</strong> (= nom pl)</td></tr></table>
+</div>
+
+<div class="ns"><h3>5. Aidiachtaí sa Ghinideach — Adjectives in the Genitive</h3>
+
+<h4>Ginideach Uatha — Genitive Singular</h4>
+<table class="gt"><tr><th>Inscne (Gender)</th><th>Riail (Rule)</th><th>Sampla (Example)</th></tr>
+<tr><td>Firinscneach (Masc)</td><td>Slenderise + séimhiú</td><td>an chait <strong>dhuibh</strong> (dubh → duibh → dhuibh)</td></tr>
+<tr><td>Firinscneach (Masc)</td><td>(3rd decl adj: just séimhiú)</td><td>an fhéir <strong>fhada</strong> (fada → fhada)</td></tr>
+<tr><td>Baininscneach (Fem)</td><td>Genitive form (-e) — <strong>GAN séimhiú</strong></td><td>na sráide <strong>caoile</strong> (NOT chaoile)</td></tr>
+<tr><td>Baininscneach (Fem)</td><td>Genitive form (-e) — <strong>GAN séimhiú</strong></td><td>na hoibre <strong>maithe</strong> (NOT mhaithe)</td></tr></table>
+
+<div class="wn"><strong>Critical correction:</strong> Feminine genitive singular adjectives do NOT get séimhiú. This is different from masculine, where séimhiú always applies.</div>
+
+<h4>Ginideach Iolra — Genitive Plural</h4>
+<table class="gt"><tr><th>Cineál Iolra (Plural Type)</th><th>Riail (Rule)</th><th>Sampla (Example)</th></tr>
+<tr><td>Lagiolra (Weak)</td><td>Adjective stays in nom sg form — <strong>NO change at all</strong></td><td>na leabhar <strong>suimiúil</strong> · na gcrann <strong>beag</strong></td></tr>
+<tr><td>Tréaniolra (Strong) + 1st decl adj</td><td>Adjective takes <strong>plural form</strong> (-a)</td><td>na bplátaí <strong>cáidheacha</strong></td></tr>
+<tr><td>Tréaniolra (Strong) + 3rd decl adj</td><td>Adjective stays unchanged (invariable)</td><td>na gcathaoireacha <strong>briste</strong></td></tr></table>
+
+<div class="wn"><strong>Critical correction:</strong> Weak genitive plural = NO change to the adjective. No séimhiú, no plural form, nothing.</div>
+</div>
+
+<div class="ns"><h3>6. Réamhfhocail Shimplí vs Chomhshuite — Simple vs Compound Prepositions</h3>
+
+<h4>Réamhfhocail Shimplí → Tabharthach (Dative)</h4>
+<p>Simple prepositions + article = dative (= nominative form in modern Irish). In Ulster Irish, they cause séimhiú.</p>
+<table class="gt"><tr><th>Réamhfhocal</th><th>+ an (Uatha)</th><th>+ na (Iolra)</th></tr>
+<tr><td>ag</td><td>ag an</td><td>ag na</td></tr><tr><td>ar</td><td>ar an</td><td>ar na</td></tr>
+<tr><td>as</td><td>as an</td><td>as na</td></tr><tr><td>chuig</td><td>chuig an</td><td>chuig na</td></tr>
+<tr><td>de</td><td>den</td><td>de na</td></tr><tr><td>do</td><td>don</td><td>do na</td></tr>
+<tr><td>faoi</td><td>faoin</td><td>faoi na</td></tr><tr><td>i</td><td>sa / san</td><td>sna</td></tr>
+<tr><td>le</td><td>leis an</td><td>leis na</td></tr><tr><td>ó</td><td>ón</td><td>ó na</td></tr>
+<tr><td>roimh</td><td>roimh an</td><td>roimh na</td></tr><tr><td>thar</td><td>thar an</td><td>thar na</td></tr>
+<tr><td>trí</td><td>tríd an</td><td>trí na</td></tr><tr><td>um</td><td>um an</td><td>um na</td></tr></table>
+
+<h4>Réamhfhocail Chomhshuite → Ginideach (Genitive)</h4>
+<div class="eb">ar son (for the sake of) · os comhair (in front of) · i ndiaidh (after) · ar feadh (for the duration of) · i rith (during) · faoi dheireadh (by the end of) · i lár (in the middle of) · timpeall (around) · chun (to) · cois (beside) · trasna (across) · dála (like/regarding) · fearacht (like)</div>
+</div>
+
+<div class="ns"><h3>7. An Tuiseal Cuspóireach — The Accusative Case</h3>
+<p>The accusative (object case) is used for direct objects of <strong>conjugated verbs</strong>. In modern Irish, the accusative has merged with the nominative — the noun form doesn't change.</p>
+<div class="rl"><strong>Key distinction:</strong><br>
+Object of <strong>conjugated verb</strong> (chuala, chonaic, bhain, etc.) → <strong>ACCUSATIVE</strong> (= nominative)<br>
+Object of <strong>verbal noun</strong> (ag ithe, ag lorg, ag déanamh, etc.) → <strong>GENITIVE</strong></div>
+<div class="eb">Chuala mé <strong>an chaint</strong> (I heard the talk — accusative, nom form)<br>
+vs. ag éisteacht <strong>na cainte</strong> (listening to the talk — genitive)</div>
+<div class="wn">Don't confuse the two! Only verbal nouns trigger the genitive on their objects. Conjugated verbs use the accusative (= nominative).</div>
+</div>
+
+<div class="ns"><h3>8. An Cur Chuige — The Approach (Step by Step)</h3>
+<p>From your course notes — use this three-step approach for every genitive question:</p>
+
+<h4>Céim 1: Alt — Article</h4>
+<p>Is the noun masculine or feminine? Singular or plural? This determines:</p>
+<ul><li>Masc gen sg → article <strong>"an"</strong></li>
+<li>Fem gen sg → article <strong>"na"</strong></li>
+<li>Gen pl (all genders) → <strong>"na"</strong></li></ul>
+
+<h4>Céim 2: Athrú tosaigh — Initial mutation</h4>
+<p>Is there a change at the start of the noun?</p>
+<ul><li>Masc gen sg after "an" → <strong>séimhiú</strong> (with s-rule and dental exceptions)</li>
+<li>Fem gen sg after "na" → <strong>no mutation</strong> (h- before vowels)</li>
+<li>Gen pl after "na" → <strong>urú</strong></li></ul>
+
+<h4>Céim 3: Infhilleadh — Inflection</h4>
+<p>Is there a change at the end of the noun? This depends on declension:</p>
+<ul><li>1st decl → slenderise (+ i)</li>
+<li>2nd decl → slenderise + e (or -í for -each nouns)</li>
+<li>3rd decl → broaden + a</li>
+<li>4th decl → no change</li>
+<li>5th decl → various / irregular</li></ul>
+</div>
+
+<div class="ns"><h3>9. Focail Neamhrialta — Irregular Nouns</h3>
+<table class="gt"><tr><th>Nom Sg</th><th>Gen Sg</th><th>Nom Pl</th><th>Gen Pl</th></tr>
+<tr><td>bean</td><td>mná</td><td>mná</td><td>ban</td></tr>
+<tr><td>athair</td><td>athar</td><td>aithreacha</td><td>aithreacha</td></tr>
+<tr><td>tiomáint (vn)</td><td>tiomána</td><td>—</td><td>—</td></tr></table>
+<div class="wn">Don't confuse past participles (-te/-the/-ta/-tha) with genitive forms of verbal nouns. "Scrúdú <strong>tiomána</strong>" (driving test) uses the genitive, not the participle "tiomáinte".</div>
+</div>
+`;
+
+// ===== QUIZ LOGIC =====
+const TOT=Q.length;
+let sc=0,ans=0;
+const res={};
+
+function norm(s){return s.trim().replace(/\s+/g,' ')}
+
+function chk(qi){
+  const qIdx=qi+1,q=Q[qi],inp=document.getElementById('i'+qIdx);
+  const card=document.getElementById('q'+qIdx),fb=document.getElementById('f'+qIdx);
+  const uAns=norm(inp.value);
+  if(!uAns||res[qi]!==undefined)return;
+  const ok=q.ans.some(a=>norm(a).toLowerCase()===uAns.toLowerCase());
+  res[qi]=ok;ans++;if(ok)sc++;
+  card.classList.add(ok?'ok':'no');
+  fb.classList.add('sh',ok?'gf':'bf');
+  fb.innerHTML=ok?q.ok:('Mícheart! '+q.no);
+  inp.disabled=true;
+  inp.parentElement.querySelector('.qb').disabled=true;
+  upd();
+}
+
+function chkRW(qi,choice){
+  if(res[qi]!==undefined)return;
+  const qIdx=qi+1,q=Q[qi];
+  const card=document.getElementById('q'+qIdx),fb=document.getElementById('f'+qIdx);
+  const rc=document.getElementById('rc'+qIdx),rw=document.getElementById('rw'+qIdx);
+  const ok=choice===q.rw;
+  res[qi]=ok;ans++;if(ok)sc++;
+  const clicked=choice==='right'?rc:rw;
+  clicked.classList.add(ok?'sy':'sn');
+  if(!ok){(q.rw==='right'?rc:rw).classList.add('sy')}
+  card.classList.add(ok?'ok':'no');
+  fb.classList.add('sh',ok?'gf':'bf');
+  fb.innerHTML=ok?q.ok:('Mícheart! '+q.no);
+  rc.disabled=rw.disabled=true;
+  upd();
+}
+
+function upd(){
+  document.getElementById('sT').textContent=sc+' / '+ans;
+  document.getElementById('aT').textContent=ans+' of '+TOT+' answered';
+  document.getElementById('pF').style.width=((ans/TOT)*100)+'%';
+  document.getElementById('fScore').textContent=sc+' / '+ans;
+  const pct=ans>0?Math.round(sc/ans*100):0;
+  let g='';
+  if(ans<TOT)g=ans+' of '+TOT+' ('+pct+'%)';
+  else if(pct>=90)g='Ar fheabhas! 🏆';
+  else if(pct>=75)g='An-mhaith! ⭐';
+  else if(pct>=60)g='Go maith 👍';
+  else g='Déan staidéar breise 📚';
+  document.getElementById('grTxt').textContent=g;
+  let h='';
+  for(let i=0;i<TOT;i++){
+    if(res[i]!==undefined){
+      const ic=res[i]?'✓':'✗',cl=res[i]?'ok':'no';
+      h+=`<div class="qc ${cl}" style="padding:.5rem .9rem;margin-bottom:.3rem"><b>${ic} Ceist ${i+1}</b></div>`;
+    }
+  }
+  document.getElementById('bkList').innerHTML=h;
+}
+
+function reset(){
+  sc=ans=0;for(const k in res)delete res[k];
+  document.querySelectorAll('.qc').forEach(c=>c.classList.remove('ok','no'));
+  document.querySelectorAll('.qf').forEach(f=>{f.classList.remove('sh','gf','bf');f.innerHTML=''});
+  document.querySelectorAll('.qi').forEach(i=>{i.disabled=false;i.value=''});
+  document.querySelectorAll('.qb').forEach(b=>b.disabled=false);
+  document.querySelectorAll('.rb').forEach(b=>{b.disabled=false;b.classList.remove('sy','sn')});
+  upd();sw('quiz');window.scrollTo(0,0);
+}
+
+function sw(t){
+  document.querySelectorAll('.tp').forEach(x=>x.classList.remove('on'));
+  document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('on'));
+  document.getElementById('tab-'+t).classList.add('on');
+  const idx={quiz:0,notes:1,results:2}[t];
+  document.querySelectorAll('.tabs button')[idx].classList.add('on');
+}
+
+document.querySelectorAll('.qi').forEach(inp=>{
+  inp.addEventListener('keydown',e=>{if(e.key==='Enter'){const b=inp.parentElement.querySelector('.qb');if(b&&!b.disabled)b.click()}});
+});
+</script>
+</body>
+</html>
